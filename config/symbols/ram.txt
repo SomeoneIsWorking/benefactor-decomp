@@ -1,0 +1,30 @@
+// Memory the game works in, outside every image.
+// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+
+// Low memory
+energy = 0x0000001C; // type:data word
+game_mode = 0x0000001E; // type:data word: 1 easy, 2 normal, 4 hard, 8 the demo
+level = 0x00000020; // type:data word, 1 to 60
+level_table = 0x00000032; // type:data long: 12 bytes a level: data, name, 0
+no_banner = 0x0000003C; // type:data byte: the ending follows
+display_list_end = 0x0000003E; // type:data long, $A68
+loaded_chunks = 0x00000100; // type:data longs: where overlay_load put each chunk
+display_list_end_copy = 0x00000184; // type:data long
+loader_state = 0x00001890; // type:data word, $200; from the loader's own image
+
+// Pages and level data
+page_a = 0x0002B3EC; // type:data 46 bytes a row, $2A0C a plane, 5 planes
+page_b = 0x00038628; // type:data
+page_clean = 0x00045864; // type:data
+object_offsets = 0x0004D064; // type:data
+tile_map = 0x000552A0; // type:data
+game_stack_top = 0x005A1BE8; // type:data
+page_rows = 0x005A1D18; // type:data byte offset of each row
+draw_queue_a = 0x005A371C; // type:data
+draw_queue_b = 0x005A39EC; // type:data
+object_blits = 0x005A3B6C; // type:data
+object_blits_back = 0x005A3F86; // type:data
+object_dirty = 0x005A43A0; // type:data
+merry_man_trail = 0x005A4526; // type:data
+merry_men = 0x005A4562; // type:data 64 bytes each
+tile_images = 0x005A539E; // type:data pointers, by the map word

@@ -1,0 +1,10 @@
+# Never commit game bytes or anything made from them.
+/images/
+/asm/
+Disk.*
+*.adf
+*.ipf
+*.lha
+*.zip
+.venv/
+__pycache__/

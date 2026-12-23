@@ -1,0 +1,7 @@
+// The ending and credits, loaded by overlay_load with d0 = 3. a5 = $355C.
+// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+
+// Start
+credits_start = 0x00003330; // type:func
+credits_vblank = 0x0000350A; // type:func
+credits_cia_b = 0x0000351C; // type:func

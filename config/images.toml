@@ -1,0 +1,113 @@
+# Benefactor, Amiga OCS/ECS, 1994. The disks are the images of the WHDLoad install (v1.2).
+
+[[disk]]
+number = 1
+name = "Disk.1"
+size = 1003520
+sha256 = "25416a6e390cbe94e4b2375c9513a2adf3411072fc5b6069ea34a0f3ff697916"
+
+[[disk]]
+number = 2
+name = "Disk.2"
+size = 1003520
+sha256 = "f3649c8db4adfce3c7da5e21cb018be098404771eceeec44741c2528e9071b73"
+
+[[disk]]
+number = 3
+name = "Disk.3"
+size = 1003520
+sha256 = "8dd262d02174a6706d5214b25f7bd9fc4bffe94761e16c209b880bc1dd8e7a42"
+
+# The images, in the order the game loads them. Several use the same addresses, so an address
+# means nothing without its image. "crunched": unpacked with Decrunch. "copy": a piece of another
+# image that the game moves. "a5": the register's value while the image runs.
+
+[[image]]
+name = "boot"
+base = 0x76000
+disk = 1
+offset = 0x0
+length = 0x1600
+entries = [0x76412, 0x765E4]
+sha256 = "079c7f779fcbc70e6b1fd3e8233fb64f404af9ce863b6933473c2d9a30b723b0"
+
+[[image]]
+name = "main"
+base = 0x3000
+disk = 1
+offset = 0x1880
+length = 0x2442E
+crunched = true
+entries = [0x3000, 0x6D714]
+a5 = 0x531C
+sha256 = "77fceed0746a3424e22e07f48c852cf09bd283964ccf876ccfbbfd13fcd32f2c"
+
+[[image]]
+name = "loader"
+base = 0x150
+copy = "main"
+from = 0x6D734
+length = 0x2A08
+entries = [0x150]
+sha256 = "ba489519f9d7e9f60b36efe7618a5c9bdc74bd11af35e62afcfb9ae0635521e2"
+
+[[image]]
+name = "highscores"
+base = 0x50000
+disk = 1
+offset = 0xF3780
+length = 0x1880
+sha256 = "d73a29c8d4db22589b953ee5010a02fd25430ae08cf86883f39684a700f0fe34"
+
+[[image]]
+name = "title"
+base = 0x3330
+disk = 1
+offset = 0x26270
+length = 0x2E2E4
+crunched = true
+entries = [0x3330]
+a5 = 0x511E
+sha256 = "f1e019514b0d25a78675147ec1a16b7e70934061071a463a98533550ab7d84c3"
+
+[[image]]
+name = "gameplay_relocation"
+base = 0x6E000
+disk = 1
+offset = 0x548A0
+length = 0x1D1A
+crunched = true
+sha256 = "1da448e5422e40cace63f504835df54966ef40b206d46c59a851222214f120c4"
+
+[[image]]
+name = "gameplay_low"
+base = 0x3330
+disk = 1
+offset = 0x565BA
+length = 0x12404
+crunched = true
+sha256 = "fd3f12232046a8240a0234db564ccf53912da448d463f3125b2b55896a252f42"
+
+[[image]]
+name = "gameplay"
+base = 0x577000
+disk = 1
+offset = 0x689BE
+length = 0x12A1C
+crunched = true
+relocation = "gameplay_relocation"
+second_base = "gameplay_low"
+entries = [0x577000]
+a5 = 0x57EE12
+sha256 = "c1bb9bd2ff703340d182d55c03b8167cafa76c23b2fd0178eb9accbf0ea99270"
+
+[[image]]
+name = "credits"
+base = 0x3330
+disk = 3
+offset = 0xC7100
+length = 0x1888C
+crunched = true
+entries = [0x3330]
+a5 = 0x355C
+sha256 = "4eb31bdc3cdaa893946cdf78e1b3792d4eb3141509d551c12b897f3d60ef4130"

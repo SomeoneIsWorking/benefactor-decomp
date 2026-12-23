@@ -1,0 +1,7 @@
+// The overlay loader, copied from $6D734 of the intro to $150. d0 picks what to load.
+// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+
+// Loading
+overlay_load = 0x00000150; // type:func d0: 0 gameplay, 1 title, 2 title after the ending, 3 credits
+overlay_relocate = 0x00000204; // type:code the two passes over the gameplay relocation table
+overlay_chunks = 0x000008D6; // type:data 16 bytes a chunk: marker, disk offset << 8

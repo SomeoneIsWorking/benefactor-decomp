@@ -1,0 +1,26 @@
+// The intro: crawl, logos, car and poster. a5 = $531C.
+// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+
+// Start and screens
+intro_start = 0x00003000; // type:func
+intro_next_screen = 0x000030C2; // type:code movem.l (a7)+,a4-a6, then the next entry of intro_screens
+intro_screens = 0x000030C8; // type:data 14 bytes a screen: copper list, vertical blank handler, screen routine, parameter
+intro_leave = 0x0000311A; // type:func the last entry's routine: goes on to overlay_load_start
+intro_vblank = 0x0000314E; // type:func
+intro_cia_b = 0x00003160; // type:func
+intro_screen_1 = 0x000031C2; // type:func parameter $E6
+intro_screen_2 = 0x00003218; // type:func parameter $7D
+intro_screen_3 = 0x0000346E; // type:func parameter $32
+intro_screen_4 = 0x00003488; // type:func parameter $96
+intro_screen_0 = 0x0000366A; // type:func the first screen, parameter 0
+
+// Drawing
+blitter_wait_clear = 0x000031A0; // type:func
+rebuild_bitplane_pointers = 0x0000405C; // type:func writes BPL1PT-BPL4PT at $8788-$87AE
+copper_blit_setup = 0x000041A4; // type:func starts the blit that fills $8720 on
+after_blit = 0x000052A4; // type:func
+boot_animation = 0x000074AA; // type:func
+
+// Loader
+overlay_load_start = 0x0006D714; // type:func copies overlay_loader to $150 and runs it with d0 = 1
+overlay_loader_body = 0x0006D734; // type:data $2A08 bytes, the loader image

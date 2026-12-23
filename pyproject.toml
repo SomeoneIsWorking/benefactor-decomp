@@ -1,0 +1,18 @@
+[project]
+name = "benefactor-decomp"
+version = "0"
+description = "Symbol map, notes and splitter for Benefactor (Amiga, 1994)"
+requires-python = ">=3.12"
+dependencies = ["capstone==5.0.7"]
+
+[dependency-groups]
+dev = ["ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

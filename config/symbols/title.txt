@@ -1,0 +1,23 @@
+// The title, its menu and the high scores. a5 = $511E.
+// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+
+// Menu
+title_start = 0x00003330; // type:func
+title_poster_vblank_poll = 0x00003390; // type:code
+title_menu_art_unpack = 0x00003700; // type:func
+title_menu_loop = 0x00003742; // type:code
+title_menu_setup = 0x00003872; // type:func setup and loop in one routine
+title_menu_fire = 0x000039D0; // type:code
+title_start_game = 0x00003B08; // type:code calls overlay_load with d0 = 0
+title_menu_down = 0x00003C5A; // type:func
+title_difficulty_left = 0x00003C6E; // type:func
+title_menu_up = 0x00003C88; // type:func
+title_difficulty_right = 0x00003C9A; // type:func
+title_password_draw = 0x00003DAA; // type:func also writes the text shadow at -$1380(a5)
+title_draw_text = 0x000049B6; // type:func the glyph blitter
+
+// Data (a5)
+title_menu_cursor = 0x00003860; // type:data word: 0 PLAY GAME, 1 ENTER PASSWORD, 2 the last row
+title_password_position = 0x00003B68; // type:data
+title_password_pointer = 0x00003D6A; // type:data
+title_password_shadow = 0x00003D9E; // type:data
