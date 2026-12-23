@@ -235,6 +235,7 @@ player_flags = 0x0057FEBE; // type:data bit 1 faces right, 5 won, 14 carries a M
 player_pose = 0x0057FEC2; // type:data
 player_supported = 0x0057FEC7; // type:data
 energy_before = 0x0057FEE4; // type:data
+score = 0x0057FEE6; // type:data long: the running score
 random_state = 0x0057FEEA; // type:data
 random_cursor = 0x0057FEEE; // type:data
 level_data = 0x0057FEF2; // type:data

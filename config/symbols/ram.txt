@@ -5,6 +5,7 @@
 energy = 0x0000001C; // type:data word
 game_mode = 0x0000001E; // type:data word: 1 easy, 2 normal, 4 hard, 8 the demo
 level = 0x00000020; // type:data word, 1 to 60
+carried_score = 0x00000028; // type:data long: the score at the last level won
 level_table = 0x00000032; // type:data long: 12 bytes a level: data, name, 0
 no_banner = 0x0000003C; // type:data byte: the ending follows
 display_list_end = 0x0000003E; // type:data long, $A68
@@ -23,6 +24,7 @@ game_stack_top = 0x005A1BE8; // type:data
 page_rows = 0x005A1D18; // type:data byte offset of each row
 terrain_rows = 0x005A211A; // type:data words: byte offset of each row of terrain_map
 walk_records = 0x005A27DC; // type:data 32 bytes each; a first byte of $FF ends them
+special_map = 0x005A5D9E; // type:data words by tile, rows from terrain_rows + 2; $16 is a hidden trap
 draw_queue_a = 0x005A371C; // type:data
 draw_queue_b = 0x005A39EC; // type:data
 object_blits = 0x005A3B6C; // type:data
