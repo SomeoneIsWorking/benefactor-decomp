@@ -18,7 +18,7 @@ uv run --frozen python tools/split.py <folder with the disks>
 It unpacks each image the way the game's own loader does, refuses one whose SHA-256 differs, and writes
 `images/<image>.bin` and `asm/<image>.s`. Both folders are ignored by git.
 
-The usual splitter, splat, does not know the 68000, so `split.py` is our own. It lists the code that can be reached from
+The usual splitter, splat, does not know the 68000, so this repository has its own, `split.py`. It lists the code that can be reached from
 an image's start and from the functions in the symbol map. The game calls many routines through tables, so code that is
 not found yet is not listed, and it is not counted below.
 
