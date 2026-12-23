@@ -1,5 +1,5 @@
 // Memory the game works in, outside every image.
-// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+// name = 0xADDRESS; // type:<func|label|data> note. func: a routine's entry; label: a place inside one.
 
 // Low memory
 energy = 0x0000001C; // type:data word

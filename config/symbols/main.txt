@@ -1,9 +1,9 @@
 // The intro: crawl, logos, car and poster. a5 = $531C.
-// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+// name = 0xADDRESS; // type:<func|label|data> note. func: a routine's entry; label: a place inside one.
 
 // Start and screens
 intro_start = 0x00003000; // type:func
-intro_next_screen = 0x000030C2; // type:code movem.l (a7)+,a4-a6, then the next entry of intro_screens
+intro_next_screen = 0x000030C2; // type:label movem.l (a7)+,a4-a6, then the next entry of intro_screens
 intro_screens = 0x000030C8; // type:data 14 bytes a screen: copper list, vertical blank handler, screen routine, parameter
 intro_leave = 0x0000311A; // type:func the last entry's routine: goes on to overlay_load_start
 intro_vblank = 0x0000314E; // type:func

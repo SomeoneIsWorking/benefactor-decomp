@@ -21,6 +21,7 @@ sha256 = "8dd262d02174a6706d5214b25f7bd9fc4bffe94761e16c209b880bc1dd8e7a42"
 # The images, in the order the game loads them. Several use the same addresses, so an address
 # means nothing without its image. "crunched": unpacked with Decrunch. "copy": a piece of another
 # image that the game moves. "a5": the register's value while the image runs.
+# "symbols" and "sections" are what symbol-constants reads to make a header of the names.
 
 [[image]]
 name = "boot"
@@ -29,6 +30,8 @@ disk = 1
 offset = 0x0
 length = 0x1600
 entries = [0x76412, 0x765E4]
+symbols = "config/symbols/boot.txt"
+sections = [{ name = "boot", start = 0x76000, size = 0x1600, execute = true }]
 sha256 = "079c7f779fcbc70e6b1fd3e8233fb64f404af9ce863b6933473c2d9a30b723b0"
 
 [[image]]
@@ -40,6 +43,8 @@ length = 0x2442E
 crunched = true
 entries = [0x3000, 0x6D714]
 a5 = 0x531C
+symbols = "config/symbols/main.txt"
+sections = [{ name = "main", start = 0x3000, size = 0x6D13C, execute = true }]
 sha256 = "77fceed0746a3424e22e07f48c852cf09bd283964ccf876ccfbbfd13fcd32f2c"
 
 [[image]]
@@ -49,6 +54,8 @@ copy = "main"
 from = 0x6D734
 length = 0x2A08
 entries = [0x150]
+symbols = "config/symbols/loader.txt"
+sections = [{ name = "loader", start = 0x150, size = 0x2A08, execute = true }]
 sha256 = "ba489519f9d7e9f60b36efe7618a5c9bdc74bd11af35e62afcfb9ae0635521e2"
 
 [[image]]
@@ -68,6 +75,8 @@ length = 0x2E2E4
 crunched = true
 entries = [0x3330]
 a5 = 0x511E
+symbols = "config/symbols/title.txt"
+sections = [{ name = "title", start = 0x3330, size = 0x4575C, execute = true }]
 sha256 = "f1e019514b0d25a78675147ec1a16b7e70934061071a463a98533550ab7d84c3"
 
 [[image]]
@@ -99,6 +108,8 @@ relocation = "gameplay_relocation"
 second_base = "gameplay_low"
 entries = [0x577000]
 a5 = 0x57EE12
+symbols = "config/symbols/gameplay.txt"
+sections = [{ name = "gameplay", start = 0x577000, size = 0x2A9E8, execute = true }]
 sha256 = "c1bb9bd2ff703340d182d55c03b8167cafa76c23b2fd0178eb9accbf0ea99270"
 
 [[image]]
@@ -110,4 +121,12 @@ length = 0x1888C
 crunched = true
 entries = [0x3330]
 a5 = 0x355C
+symbols = "config/symbols/credits.txt"
+sections = [{ name = "credits", start = 0x3330, size = 0x31112, execute = true }]
 sha256 = "4eb31bdc3cdaa893946cdf78e1b3792d4eb3141509d551c12b897f3d60ef4130"
+
+# Names for memory outside every image.
+[[memory]]
+name = "ram"
+symbols = "config/symbols/ram.txt"
+sections = [{ name = "ram", start = 0x0, size = 0x1000000, execute = false }]

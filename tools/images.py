@@ -149,6 +149,9 @@ def load(folder: Path, *, check: bool = True) -> dict[str, Image]:
         digest = hashlib.sha256(data).hexdigest()
         if check and digest != entry["sha256"]:
             raise Refused(f"{entry['name']} came out as {digest}, not {entry['sha256']}")
+        for section in entry.get("sections", ()):
+            if (section["start"], section["size"]) != (entry["base"], len(data)):
+                raise Refused(f"{entry['name']}: its section does not cover the unpacked image")
         entries = tuple(entry.get("entries", ()))
         images[entry["name"]] = Image(entry["name"], entry["base"], data, entries, entry.get("a5"))
     return images

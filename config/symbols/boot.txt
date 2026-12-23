@@ -1,5 +1,5 @@
 // The loader on Disk.1's first tracks, run at $76000.
-// name = 0xADDRESS; // type:<func|code|data> note. func: a routine's entry; code: a place inside one.
+// name = 0xADDRESS; // type:<func|label|data> note. func: a routine's entry; label: a place inside one.
 
 // Loading
 boot_start = 0x00076412; // type:func the bootblock jumps here

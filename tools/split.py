@@ -27,7 +27,7 @@ ENDS = {"rts", "rte", "rtr", "jmp", "bra", "illegal", "stop", "reset"}
 
 
 def read_symbols(image: str) -> dict[int, tuple[str, str]]:
-    """The image's symbol map: address to name and type (`func`, `code` or data)."""
+    """The image's symbol map: address to name and type (`func`, `label` or `data`)."""
     path = ROOT / "config/symbols" / f"{image}.txt"
     symbols: dict[int, tuple[str, str]] = {}
     names: set[str] = set()
