@@ -4,9 +4,11 @@
 // Menu
 title_start = 0x00003330; // type:func
 title_poster_vblank_poll = 0x00003390; // type:label
+title_poster_vblank_passed = 0x000033A0; // type:label past both vertical-blank polls
 title_menu_art_unpack = 0x00003700; // type:func
 title_menu_loop = 0x00003742; // type:label
 title_menu_setup = 0x00003872; // type:func setup and loop in one routine
+title_menu_time_check = 0x000039BE; // type:label no fire: has the menu waited long enough for the demo
 title_menu_fire = 0x000039D0; // type:label
 title_start_game = 0x00003B08; // type:label calls overlay_load with d0 = 0
 title_menu_down = 0x00003C5A; // type:func
@@ -21,3 +23,9 @@ title_menu_cursor = 0x00003860; // type:data word: 0 PLAY GAME, 1 ENTER PASSWORD
 title_password_position = 0x00003B68; // type:data
 title_password_pointer = 0x00003D6A; // type:data
 title_password_shadow = 0x00003D9E; // type:data
+title_text_play = 0x00004A7A; // type:data "PLAY GAME"
+title_text_password = 0x00004A88; // type:data "ENTER PASSWORD"
+title_text_load = 0x00004A9C; // type:data "LOAD EXTRA LEVELS"
+title_menu_time = 0x00007D00; // type:data word: frames until the demo starts, 900 after each input
+title_menu_art = 0x0001339A; // type:data crunched, unpacked to title_page
+title_font = 0x0001BB30; // type:data

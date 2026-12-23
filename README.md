@@ -45,9 +45,9 @@ Several images use the same addresses, so an address means nothing without its i
 | credits | 14 | 0 | 21.4 % | 28.6 % |
 | gameplay | 120 | 0 | 66.7 % | 61.7 % |
 | loader | 19 | 0 | 5.3 % | 5.3 % |
-| main | 26 | 0 | 61.5 % | 19.2 % |
+| main | 27 | 0 | 63.0 % | 18.5 % |
 | title | 34 | 0 | 26.5 % | 26.5 % |
-| **all** | 231 | 0 | 48.1 % | 41.1 % |
+| **all** | 232 | 0 | 48.3 % | 40.9 % |
 <!-- /progress -->
 
 `tools/progress.py --write` counts it again after a split.

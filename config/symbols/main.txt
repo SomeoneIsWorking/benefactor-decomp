@@ -5,6 +5,11 @@
 intro_start = 0x00003000; // type:func
 intro_next_screen = 0x000030C2; // type:label movem.l (a7)+,a4-a6, then the next entry of intro_screens
 intro_screens = 0x000030C8; // type:data 14 bytes a screen: copper list, vertical blank handler, screen routine, parameter
+crawl_wrapped = 0x00003668; // type:data byte: $FF when the text began again
+crawl_step = 0x000042FC; // type:data word: 0 to 15, -1 before the first
+crawl_line = 0x000042FE; // type:data pointer to the current line of text, 20 characters each
+crawl_text = 0x0000442E; // type:data
+boot_animation_passes = 0x00007532; // type:data word: passes left
 intro_leave = 0x0000311A; // type:func the last entry's routine: goes on to overlay_load_start
 intro_vblank = 0x0000314E; // type:func
 intro_cia_b = 0x00003160; // type:func
@@ -19,6 +24,7 @@ blitter_wait_clear = 0x000031A0; // type:func
 rebuild_bitplane_pointers = 0x0000405C; // type:func writes BPL1PT-BPL4PT at $8788-$87AE
 copper_blit_setup = 0x000041A4; // type:func starts the blit that fills $8720 on
 after_blit = 0x000052A4; // type:func
+crawl_draw_row = 0x000052F0; // type:func draws one of the 16 pixel rows of the current line of text
 boot_animation = 0x000074AA; // type:func
 
 // Loader

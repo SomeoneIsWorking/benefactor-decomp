@@ -47,7 +47,7 @@ guesswork.
   cleanly — the dropped-2nd-grunt bug lives in this streaming vs the PC mixer.**
 - `$58684C` — ch1 voice streamer (sibling of `$586612`).
 - `$586790` — per-frame housekeeping. `$5865BA`/`$5865E4`/`$58652E` — more play entry
-  points. `$586940`/`$586982`/`$5869E2`/`$586B1C`/… — sub-helpers / note/effect.
+  points. `$586940`/`$586982`/`$5869E2`: helpers for notes and effects. (`$586B1C` is an item handler, not sound.)
 
 ## Output ISR (CIA-B timer, the `$78` vector)
 - `$59BF3E` — reads enable mask `$59d240` + ready flags `$59cf1c`(ch0)/`$59cf1d`(ch1)/
